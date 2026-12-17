@@ -1,6 +1,6 @@
 # Home server
 
-[![Check server configuration](https://github.com/paulorsv01/mpb-server/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/paulorsv01/mpb-server/actions/workflows/check.yml)
+[![Check server configuration](https://github.com/paulorsv01/mbp-server/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/paulorsv01/mbp-server/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 I use NixOS to keep my home server reproducible. When I move to another machine, I bring the host settings and restore the data. The same modules rebuild the services, users, network rules and update policy.
@@ -39,8 +39,8 @@ Start from an installed x86-64 NixOS system with a working console, networking a
 ```sh
 cd /etc/nixos
 nix flake lock
-nixos-rebuild build --flake path:/etc/nixos#mpb-server
-nixos-rebuild switch --flake path:/etc/nixos#mpb-server
+nixos-rebuild build --flake path:/etc/nixos#mbp-server
+nixos-rebuild switch --flake path:/etc/nixos#mbp-server
 tailscale up --ssh
 ```
 
@@ -55,10 +55,10 @@ Keep secrets outside the repository and the host flake directory. Nix can copy t
 | `/var/lib/3d-printer/` | `.env`, `config/config.ini` and `data/`, accessible to `printer` |
 | `/opt/<name>/` | Bot source with Cargo.lock, Makefile, media and deployment files, owned by `discord-bot` |
 | `/var/lib/<name>/` | Consistent SQLite backup and persistent state, owned by `discord-bot` |
-| `/etc/mpb-server/<name>.env` | Bot environment, including the absolute database path |
-| `/etc/mpb-server/{ci,bot}.token` | One fresh GitHub runner registration token per file, without a trailing newline |
+| `/etc/mbp-server/<name>.env` | Bot environment, including the absolute database path |
+| `/etc/mbp-server/{ci,bot}.token` | One fresh GitHub runner registration token per file, without a trailing newline |
 
-Use the value of `mpb.botName` for `<name>`. The first start runs `make build` if `target/release/<name>_bot` is missing. Restore source and data instead of copying build caches. Restrict the environment and token files under `/etc/mpb-server` to root. The deployment runner can replace the bot executable, so only trusted workflows should run there.
+Use the value of `mbp.botName` for `<name>`. The first start runs `make build` if `target/release/<name>_bot` is missing. Restore source and data instead of copying build caches. Restrict the environment and token files under `/etc/mbp-server` to root. The deployment runner can replace the bot executable, so only trusted workflows should run there.
 
 ```sh
 sudo systemctl start podman-3d-printer discord-bot

@@ -8,7 +8,7 @@
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.intel.updateMicrocode = true;
   networking.networkmanager.enable = true;
-  users.users.${config.mpb.admin}.extraGroups = [ "networkmanager" ];
+  users.users.${config.mbp.admin}.extraGroups = [ "networkmanager" ];
   services.logind.settings.Login = {
     HandleLidSwitch = "ignore";
     HandleLidSwitchExternalPower = "ignore";

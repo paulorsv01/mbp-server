@@ -1,5 +1,5 @@
 {
-  name = "mpb-server";
+  name = "mbp-server";
   nodes.machine = { lib, pkgs, ... }: {
     imports = [ ../modules ../examples/site.nix ];
     virtualisation.memorySize = 2048;

@@ -1,6 +1,6 @@
 { config, pkgs, ... }:
 let
-  name = config.mpb.botName;
+  name = config.mbp.botName;
   tools = with pkgs; [
     cargo rustc gcc cmake gnumake pkg-config git rsync bash coreutils binutils
     gawk gnused gnugrep findutils
@@ -38,7 +38,7 @@ in {
     wants = [ "network-online.target" ];
     after = [ "network-online.target" ];
     unitConfig.ConditionPathExists = [
-      "/etc/mpb-server/${name}.env"
+      "/etc/mbp-server/${name}.env"
       "/opt/${name}/Cargo.lock"
     ];
     path = tools ++ [ pkgs.ffmpeg pkgs.python3 pkgs.curl pkgs.unzip ];
@@ -55,7 +55,7 @@ in {
       User = "discord-bot";
       Group = "discord-bot";
       WorkingDirectory = "/opt/${name}";
-      EnvironmentFile = "/etc/mpb-server/${name}.env";
+      EnvironmentFile = "/etc/mbp-server/${name}.env";
       ExecStart = "/opt/${name}/target/release/${name}_bot";
       KillSignal = "SIGINT";
       TimeoutStartSec = "60min";

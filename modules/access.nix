@@ -1,8 +1,8 @@
 { config, lib, ... }:
 let
-  cfg = config.mpb;
+  cfg = config.mbp;
 in {
-  options.mpb = {
+  options.mbp = {
     printerImage = lib.mkOption {
       type = lib.types.str;
       description = "OCI image for the 3D printer, pinned by digest.";

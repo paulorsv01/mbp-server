@@ -1,6 +1,6 @@
 set -euo pipefail
 
-repo=paulorsv01/mpb-server
+repo=paulorsv01/mbp-server
 remote="https://github.com/$repo.git"
 gitdir="$STATE_DIRECTORY/repo.git"
 export GIT_TERMINAL_PROMPT=0
@@ -32,7 +32,7 @@ nix flake update server --output-lock-file "$next"
 jq -e --arg rev "$rev" '.nodes[.nodes[.root].inputs.server].locked.rev == $rev' "$next" >/dev/null
 cp flake.lock "$STATE_DIRECTORY/previous.lock"
 install -m 0644 "$next" flake.lock
-if ! nixos-rebuild switch --flake path:/etc/nixos#mpb-server --no-update-lock-file; then
+if ! nixos-rebuild switch --flake path:/etc/nixos#mbp-server --no-update-lock-file; then
   cp "$STATE_DIRECTORY/previous.lock" flake.lock
   exit 1
 fi

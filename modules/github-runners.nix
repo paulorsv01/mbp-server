@@ -8,7 +8,7 @@ let
     inherit user;
     group = user;
     name = "${config.networking.hostName}-${name}";
-    tokenFile = "/etc/mpb-server/${name}.token";
+    tokenFile = "/etc/mbp-server/${name}.token";
     tokenType = "registration";
     # The upstream module empties the workspace on every service start.
     workDir = "/var/cache/runner-${name}";
@@ -52,11 +52,11 @@ in {
       ProtectHome = "tmpfs";
       BindReadOnlyPaths = [ "/run/user/${toString ciUid}" ];
     };
-    unitConfig.ConditionPathExists = "/etc/mpb-server/ci.token";
+    unitConfig.ConditionPathExists = "/etc/mbp-server/ci.token";
     after = [ "user@${toString ciUid}.service" ];
     wants = [ "user@${toString ciUid}.service" ];
   };
-  systemd.services.github-runner-bot.unitConfig.ConditionPathExists = "/etc/mpb-server/bot.token";
+  systemd.services.github-runner-bot.unitConfig.ConditionPathExists = "/etc/mbp-server/bot.token";
 
   services.github-runners = {
     ci = lib.mkMerge [

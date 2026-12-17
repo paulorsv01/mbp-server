@@ -1,9 +1,9 @@
 {
-  mpb.botName = "example";
-  mpb.printerImage = "example.invalid/3d-printer:example";
-  mpb.admin = "operator";
-  mpb.lanInterface = "wlan0";
-  networking.hostName = "mpb-server";
+  mbp.botName = "example";
+  mbp.printerImage = "example.invalid/3d-printer:example";
+  mbp.admin = "operator";
+  mbp.lanInterface = "wlan0";
+  networking.hostName = "mbp-server";
   time.timeZone = "America/Sao_Paulo";
   services.github-runners = {
     ci = {

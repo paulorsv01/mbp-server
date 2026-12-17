@@ -14,7 +14,7 @@
     backend = "podman";
     containers."3d-printer" = {
       podman.user = "printer";
-      image = config.mpb.printerImage;
+      image = config.mbp.printerImage;
       volumes = [
         "/var/lib/3d-printer/config:/app/config"
         "/var/lib/3d-printer/data:/app/data"

@@ -1,8 +1,8 @@
 {
-  inputs.server.url = "github:paulorsv01/mpb-server";
+  inputs.server.url = "github:paulorsv01/mbp-server";
   inputs.nixpkgs.follows = "server/nixpkgs";
   outputs = { server, nixpkgs, ... }: {
-    nixosConfigurations.mpb-server = nixpkgs.lib.nixosSystem {
+    nixosConfigurations.mbp-server = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
         ./hardware-configuration.nix
