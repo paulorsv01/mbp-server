@@ -1,0 +1,10 @@
+/result*
+/secrets/
+/private/
+.env*
+*.db*
+*.sqlite*
+*.key
+*.pem
+/hardware-configuration.nix
+/site.nix
