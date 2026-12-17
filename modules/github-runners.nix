@@ -49,6 +49,8 @@ in {
   systemd.services.github-runner-ci = {
     # ProtectHome=true also hides /run/user, including the rootless socket.
     serviceConfig = {
+      # Actions reads /proc/1/cgroup before starting service containers.
+      ProtectProc = "default";
       ProtectHome = "tmpfs";
       BindReadOnlyPaths = [ "/run/user/${toString ciUid}" ];
     };
