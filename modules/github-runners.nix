@@ -67,7 +67,7 @@ in {
     ci = lib.mkMerge [
       (runner "ci" "runner-ci")
       {
-        extraPackages = with pkgs; [ docker gh python3 postgresql_18 zstd ];
+        extraPackages = with pkgs; [ docker gh openssl python3 postgresql_18 zstd ];
         extraEnvironment = {
           CI_DOCKER_SOCKET = socket;
           DOCKER_HOST = "unix://${socket}";

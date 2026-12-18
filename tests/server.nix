@@ -14,6 +14,7 @@
         ];
         ExecStart = lib.mkForce (pkgs.writeShellScript "ci-probe" ''
           set -euo pipefail
+          openssl rand -hex 32 >/dev/null
           # Exercise the capability drop used by Chromium inside the real runner unit.
           ${pkgs.python3}/bin/python3 - <<'PYTHON'
           import ctypes
