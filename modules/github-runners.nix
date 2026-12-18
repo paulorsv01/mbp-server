@@ -51,6 +51,9 @@ in {
     serviceConfig = {
       # Actions reads /proc/1/cgroup before starting service containers.
       ProtectProc = "default";
+      # Chromium renderer children clear their capabilities with capset.
+      # Cancel only that deny rule; the empty capability bounding set stays in force.
+      SystemCallFilter = lib.mkAfter [ "capset" ];
       ProtectHome = "tmpfs";
       BindReadOnlyPaths = [ "/run/user/${toString ciUid}" ];
     };

@@ -14,6 +14,22 @@
         ];
         ExecStart = lib.mkForce (pkgs.writeShellScript "ci-probe" ''
           set -euo pipefail
+          # Exercise the capability drop used by Chromium inside the real runner unit.
+          ${pkgs.python3}/bin/python3 - <<'PYTHON'
+          import ctypes
+          from pathlib import Path
+
+          status = dict(line.split(":", 1) for line in Path("/proc/self/status").read_text().splitlines())
+          assert int(status["CapBnd"], 16) == 0, status["CapBnd"]
+          assert status["NoNewPrivs"].strip() == "1", status["NoNewPrivs"]
+
+          # Linux v3 capability header with pid 0; two zeroed capability data records.
+          libc = ctypes.CDLL(None, use_errno=True)
+          header = (ctypes.c_uint32 * 2)(0x20080522, 0)
+          data = (ctypes.c_uint32 * 6)()
+          if libc.capset(header, data) != 0:
+              raise OSError(ctypes.get_errno(), "Could not drop capabilities")
+          PYTHON
           "$ACTIONS_RUNNER_HOOK_JOB_STARTED"
           unused=$(docker volume create)
           docker volume create persistent
