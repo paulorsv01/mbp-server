@@ -21,6 +21,7 @@
     in {
       nixosModules.default = ./modules;
       nixosModules.macbook = ./modules/macbook.nix;
+      nixosModules.agent-meter = ./modules/agent-meter.nix;
       checks.${system} = {
         runtime = nixpkgs.legacyPackages.${system}.testers.runNixOSTest (import ./tests/server.nix);
         server = testHost.config.system.build.toplevel;
