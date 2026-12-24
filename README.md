@@ -55,7 +55,7 @@ Keep secrets outside the repository and the host flake directory. Nix can copy t
 | --- | --- |
 | `/etc/mbp-server/kx-bridge/` | `ui-token`, `mcp-token`, `github-token`, `nix-access.conf`, `client.crt` and `client.key`, readable only by root |
 | `/var/lib/kx-bridge/` | Print history and files, accessible to `printer` |
-| `/var/lib/3d-printer/data/` | History of the previous bridge, imported on the first start |
+| `/var/lib/3d-printer/data/` | Data of the previous bridge. Nothing reads it any more |
 | `/opt/<name>/` | Bot source with Cargo.lock, Makefile, media and deployment files, owned by `discord-bot` |
 | `/var/lib/<name>/` | Consistent SQLite backup and persistent state, owned by `discord-bot` |
 | `/etc/mbp-server/<name>.env` | Bot environment, including the absolute database path |

@@ -14,11 +14,7 @@ in {
   };
   services.kx-bridge = {
     enable = true;
-    settings = {
-      printer.host = config.mbp.printerHost;
-      # The first start imports the print history of the previous bridge from here.
-      legacy_data_dir = "/var/lib/3d-printer/data";
-    };
+    settings.printer.host = config.mbp.printerHost;
     credentials = {
       ui-token = "${secrets}/ui-token";
       mcp-token = "${secrets}/mcp-token";
@@ -29,7 +25,6 @@ in {
   };
   systemd.services.kx-bridge = {
     unitConfig.ConditionPathExists = builtins.attrValues config.services.kx-bridge.credentials;
-    # Only this account can read the previous history.
     serviceConfig = { DynamicUser = false; User = "printer"; Group = "printer"; };
   };
 }

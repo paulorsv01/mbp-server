@@ -7,12 +7,12 @@
         ]
       },
       "locked": {
-        "lastModified": 1798073742,
-        "narHash": "sha256-/ujIyDjyDGgM3rHw/TlCIY5r3I1kkU4/x8J48clBLXg=",
+        "lastModified": 1798076778,
+        "narHash": "sha256-Bxn2150SS5S+VpC2Hjbayqa6U7obT0VhGGJ/ZQSfvEg=",
         "owner": "paulorsv01",
         "repo": "kx-bridge",
         "type": "github",
-        "rev": "9cfa9be4330273a0aa19e85cfa4d300eabf1e5ad"
+        "rev": "592642519035823c2d5bdaa62c6f88ecc30e7fed"
       },
       "original": {
         "owner": "paulorsv01",
