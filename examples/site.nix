@@ -1,6 +1,6 @@
 {
   mbp.botName = "example";
-  mbp.printerImage = "example.invalid/3d-printer:example";
+  mbp.printerHost = "192.0.2.10";
   mbp.admin = "operator";
   mbp.lanInterface = "wlan0";
   networking.hostName = "mbp-server";

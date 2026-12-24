@@ -1,7 +1,7 @@
-{
+self: {
   name = "mbp-server";
   nodes.machine = { lib, pkgs, ... }: {
-    imports = [ ../modules ../examples/site.nix ];
+    imports = [ self.nixosModules.default ../examples/site.nix ];
     virtualisation.memorySize = 2048;
     # Replace registration and the GitHub listener, keeping the real sandbox and hook.
     systemd.services.github-runner-ci = {
@@ -60,6 +60,11 @@
     assert status == 255 and "Permission denied (publickey)" in message, message
     machine.fail("test -S /var/run/docker.sock")
     machine.fail("systemctl is-active discord-bot.service")
-    machine.fail("systemctl is-active podman-3d-printer.service")
+    machine.fail("systemctl is-active kx-bridge.service")
+    machine.succeed(
+        "systemctl cat cloudflared.service"
+        " | grep -x ConditionPathExists=/etc/mbp-server/cloudflared.token"
+    )
+    machine.fail("systemctl is-active cloudflared.service")
   '';
 }

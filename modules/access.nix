@@ -3,9 +3,9 @@ let
   cfg = config.mbp;
 in {
   options.mbp = {
-    printerImage = lib.mkOption {
+    printerHost = lib.mkOption {
       type = lib.types.str;
-      description = "OCI image for the 3D printer, pinned by digest.";
+      description = "Address of the 3D printer on the LAN.";
     };
     botName = lib.mkOption {
       type = lib.types.strMatching "[a-z][a-z0-9_-]*";
@@ -42,8 +42,7 @@ in {
     networking.firewall.interfaces = {
       tailscale0.allowedTCPPorts = [ 22 ];
       ${cfg.lanInterface} = {
-        allowedTCPPorts = [ 22 ];
-        allowedTCPPortRanges = [ { from = 7125; to = 7130; } ];
+        allowedTCPPorts = [ 22 7125 ];
       };
     };
   };

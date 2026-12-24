@@ -13,4 +13,7 @@ jobs:
       - run: bash tests/cleanup.sh
       - run: bash tests/updates.sh
       - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c
+        with:
+          # Reads the private KX-Bridge repository.
+          github_access_token: ${{ secrets.KX_BRIDGE_TOKEN }}
       - run: nix flake check --no-update-lock-file --print-build-logs

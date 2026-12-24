@@ -1,6 +1,8 @@
 { pkgs, lib, ... }:
 {
-  imports = [ ./access.nix ./3d-printer.nix ./github-runners.nix ./discord-bot.nix ./updates.nix ];
+  imports = [
+    ./access.nix ./3d-printer.nix ./cloudflared.nix ./github-runners.nix ./discord-bot.nix ./updates.nix
+  ];
 
   boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_6_18;
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
