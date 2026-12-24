@@ -2,8 +2,6 @@
 let
   secrets = "/etc/mbp-server/kx-bridge";
 in {
-  # KX-Bridge is private, so Nix needs a read-only token for it: access-tokens = github.com=...
-  nix.extraOptions = "!include ${secrets}/nix-access.conf";
   users.groups.printer = {};
   users.users.printer = {
     uid = 1102;
@@ -15,12 +13,12 @@ in {
   services.kx-bridge = {
     enable = true;
     settings.printer.host = config.mbp.printerHost;
+    settings.update.deploy_repository = "paulorsv01/mbp-server";
     credentials = {
       ui-token = "${secrets}/ui-token";
       mcp-token = "${secrets}/mcp-token";
       client-cert = "${secrets}/client.crt";
       client-key = "${secrets}/client.key";
-      github-token = "${secrets}/github-token";
     };
   };
   systemd.services.kx-bridge = {

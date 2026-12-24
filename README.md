@@ -53,7 +53,7 @@ Keep secrets outside the repository and the host flake directory. Nix can copy t
 
 | Location | Contents |
 | --- | --- |
-| `/etc/mbp-server/kx-bridge/` | `ui-token`, `mcp-token`, `github-token`, `nix-access.conf`, `client.crt` and `client.key`, readable only by root |
+| `/etc/mbp-server/kx-bridge/` | `ui-token`, `mcp-token`, `client.crt` and `client.key`, readable only by root |
 | `/var/lib/kx-bridge/` | Print history and files, accessible to `printer` |
 | `/var/lib/3d-printer/data/` | Data of the previous bridge. Nothing reads it any more |
 | `/opt/<name>/` | Bot source with Cargo.lock, Makefile, media and deployment files, owned by `discord-bot` |
@@ -99,7 +99,7 @@ A Worker reaches the MCP listener of KX-Bridge, `127.0.0.1:7126`, through a [Wor
 
 ## Deploy a change
 
-The [updater](modules/update.sh) polls `main` every five minutes. It verifies the SSH signature against `/etc/nixos/allowed_signers`, checks the successful push workflow for the exact commit, and checks the candidate lock file again before switching. The server pulls changes over HTTPS. The host only signs in to GitHub to read the private KX-Bridge repository, with a read-only token in a root-only file that `nix.extraOptions` includes.
+The [updater](modules/update.sh) polls `main` every five minutes. It verifies the SSH signature against `/etc/nixos/allowed_signers`, checks the successful push workflow for the exact commit, and checks the candidate lock file again before switching. The server pulls changes over HTTPS and does not sign in to GitHub.
 
 To enable updates, install a root-owned `allowed_signers` file with a trusted **public commit-signing key**. Anyone with the matching private key can deploy system changes. If you fork this repository, change the repository reference in both the host flake and the updater before enabling it.
 
